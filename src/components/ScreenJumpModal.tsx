@@ -1,8 +1,7 @@
 import { CheckCircle2, Lock, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
-import { SCREENS } from '../data/gameData';
+import { isScreenUnlocked, SCREENS } from '../data/gameData';
 import type { TaskValidationResult } from '../types';
-import { isScreenUnlocked } from '../utils/storage';
 
 interface ScreenJumpModalProps {
   open: boolean;

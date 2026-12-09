@@ -1,8 +1,60 @@
-import type { ChoiceOption, ScreenDefinition } from '../types';
+import type { ChoiceOption, GameState, ScreenDefinition, SolutionSheetState, TaskValidationResult } from '../types';
+import { IntroScreen } from '../components/tasks/IntroScreen';
+import { SummaryScreen } from '../components/tasks/SummaryScreen';
+import { Task0Screen } from '../components/tasks/Task0Screen';
+import { Task1aScreen } from '../components/tasks/Task1aScreen';
+import { Task1bScreen } from '../components/tasks/Task1bScreen';
+import { Task2aScreen } from '../components/tasks/Task2aScreen';
+import { Task2bScreen } from '../components/tasks/Task2bScreen';
+import { Task3Screen } from '../components/tasks/Task3Screen';
+import { Task4aScreen } from '../components/tasks/Task4aScreen';
+import { Task4bScreen } from '../components/tasks/Task4bScreen';
+import { Task5aScreen } from '../components/tasks/Task5aScreen';
+import { Task5bScreen } from '../components/tasks/Task5bScreen';
+import { Task6Screen } from '../components/tasks/Task6Screen';
+import { Task7Screen } from '../components/tasks/Task7Screen';
+import { Task8aScreen } from '../components/tasks/Task8aScreen';
+import { Task8bScreen } from '../components/tasks/Task8bScreen';
+
+function normalizeHu(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[.,;:!?'"–—-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function digitsOnly(value: string): string {
+  return value.replace(/\D+/g, '');
+}
+
+export function validateSolutionSheet(solutionSheet: SolutionSheetState): SolutionSheetState {
+  const nDeg = digitsOnly(solutionSheet.northDeg);
+  const nDec = digitsOnly(solutionSheet.northDec);
+  const eDeg = digitsOnly(solutionSheet.eastDeg);
+  const eDec = digitsOnly(solutionSheet.eastDec);
+
+  const isValid =
+    nDeg === SOLUTION_SHEET_SOLUTION.northDeg &&
+    nDec === SOLUTION_SHEET_SOLUTION.northDec &&
+    eDeg === SOLUTION_SHEET_SOLUTION.eastDeg &&
+    eDec === SOLUTION_SHEET_SOLUTION.eastDec;
+
+  return {
+    ...solutionSheet,
+    checked: true,
+    isValid,
+  };
+}
 
 export const SCREENS: ScreenDefinition[] = [
   {
     id: 'intro',
+    renderScreen: IntroScreen,
+    validateSolution: () => ({ checked: false, isCorrect: false }),
     stepNumber: '•',
     headerLabel: 'Bevezető',
     shortTitle: 'Bevezető & Térkép',
@@ -11,6 +63,18 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task0',
+    renderScreen: Task0Screen,
+    validateSolution: (state: GameState) => {
+      const val = normalizeHu(state.inputs.task0 ?? '');
+      if (!val) return { checked: true, isCorrect: false, message: 'Írd be a szobor által ábrázolt személy nevét!' };
+      if (val === 'pazmany peter') {
+              return { checked: true, isCorrect: true, message: 'Helyes megfejtés: Pázmány Péter! Indulhatsz a következő feladatra.' };
+            }
+      if (val === 'pazmany') {
+              return { checked: true, isCorrect: false, message: 'Jó irány, de add meg a teljes nevet (keresztnévvel együtt)!' };
+            }
+      return { checked: true, isCorrect: false, message: 'Ez még nem stimmel. Nézd meg alaposan a szobor feliratát!' };
+    },
     stepNumber: '0',
     headerLabel: '0. feladat',
     shortTitle: 'A téren álló szobor',
@@ -19,6 +83,19 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task1a',
+    renderScreen: Task1aScreen,
+    validateSolution: (state: GameState) => {
+      const choice = state.choices.task1a ?? '';
+      if (!choice) return { checked: true, isCorrect: false, message: 'Válassz egyet a 3 lehetőség közül!' };
+      if (choice === '2') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes válasz! Írj egy 47-est a Megoldólapra az É betű után!',
+              };
+            }
+      return { checked: true, isCorrect: false, message: 'Nem jó számot választottál. Nézd meg újra a régi térképet!' };
+    },
     stepNumber: '1/a',
     headerLabel: '1. feladat a)',
     shortTitle: '1777 – A plébánia helye',
@@ -28,6 +105,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task1b',
+    renderScreen: Task1bScreen,
+    validateSolution: (state: GameState) => {
+      const choice = state.choices.task1b ?? '';
+      if (!choice) return { checked: true, isCorrect: false, message: 'Válaszd ki, hány gátat kellett elhelyezned!' };
+      if (choice === '9') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes! A templom tetején 3 kereszt van (a kettős kereszt nélkül), 3×3 = 9 gát. Írj 19-et a Megoldólapra a K betű után!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Nem egészen! Számold meg a templom tetején lévő kereszteket (a kettős kereszt nem számít), és emeld négyzetre!',
+            };
+    },
     stepNumber: '1/b',
     headerLabel: '1. feladat b)',
     shortTitle: '1838 – Árvízvédelem',
@@ -37,6 +131,20 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task2a',
+    renderScreen: Task2aScreen,
+    validateSolution: (state: GameState) => {
+      const raw = (state.inputs.task2a ?? '').trim().toUpperCase();
+      const num = digitsOnly(raw);
+      if (!raw) return { checked: true, isCorrect: false, message: 'Írd be az egyetem tetején látható évszámot!' };
+      if (num === '1896' || raw === 'MDCCCXCVI') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes: 1896 (MDCCCXCVI)! Vond ki belőle az 1848-as márciusi forradalom évét, és írd az eredményt a Megoldólapra, az É sorban a tizedesvessző után!',
+              };
+            }
+      return { checked: true, isCorrect: false, message: 'Nem stimmel. Olvasd le pontosan a római számot az épület tetejéről!' };
+    },
     stepNumber: '2/a',
     headerLabel: '2. feladat a)',
     shortTitle: 'Római szám az egyetemen',
@@ -45,6 +153,25 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task2b',
+    renderScreen: Task2bScreen,
+    validateSolution: (state: GameState) => {
+      const num = digitsOnly(state.inputs.task2b ?? '');
+      if (!num) {
+              return { checked: true, isCorrect: false, message: 'Írd be a kivonás eredményét, amely a Megoldólapra kerül!' };
+            }
+      if (num === '54') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes (54)! Ne felejtsd el beírni a Megoldólap É koordinátájának végére!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Még nem jó az eredmény. Ellenőrizd az emléktábla számát és Karácsony Sándor utolsó tanári évét!',
+            };
+    },
     stepNumber: '2/b',
     headerLabel: '2. feladat b)',
     shortTitle: 'Emléktábla & Karácsony Sándor',
@@ -53,6 +180,24 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task3',
+    renderScreen: Task3Screen,
+    validateSolution: (state: GameState) => {
+      const raw = normalizeHu(state.inputs.task3 ?? '');
+      const num = digitsOnly(raw);
+      if (!raw) return { checked: true, isCorrect: false, message: 'Írd be a megfejtésedben szereplő számot!' };
+      if (num === '13' || raw === '13 ora') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'A doboz teteje felpattan! Egy papírfecnire írt zsoltárrészlet fogad, te pedig már tudod, mi a következő állomás!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'A doboz zárva maradt. Gondolj a 24 órás időszámítás délutáni óráira!',
+            };
+    },
     stepNumber: '3',
     headerLabel: '3. feladat',
     shortTitle: 'Mindszenty bíboros rejtvénye',
@@ -62,6 +207,20 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task4a',
+    renderScreen: Task4aScreen,
+    validateSolution: (state: GameState) => {
+      const raw = normalizeHu(state.inputs.task4a ?? '');
+      const num = digitsOnly(raw);
+      if (!raw) return { checked: true, isCorrect: false, message: 'Írd be, hány emberből áll a szökőkút!' };
+      if (num === '3' || raw === 'harom') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes (3)! A szökőkút kinyílik, és egy újabb doboz kerül hozzád.',
+              };
+            }
+      return { checked: true, isCorrect: false, message: 'Számold meg újra a szökőkút alakjait!' };
+    },
     stepNumber: '4/a',
     headerLabel: '4. feladat a)',
     shortTitle: 'A tér közepén álló szökőkút',
@@ -70,6 +229,42 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task4b',
+    renderScreen: Task4bScreen,
+    validateSolution: (state: GameState) => {
+      const housesOk = Object.entries(CALVARY_SOLUTIONS).every(
+              ([house, expected]) => digitsOnly(state.stationsHouses[house] ?? '') === expected,
+            );
+      const m1 = digitsOnly(state.inputs.task4b_missing1 ?? '');
+      const m2 = digitsOnly(state.inputs.task4b_missing2 ?? '');
+      const missingSet = new Set([m1, m2].filter(Boolean));
+      const missingOk = missingSet.size === 2 && missingSet.has('11') && missingSet.has('13');
+      if (housesOk && missingOk) {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Tökéletes! A 11-es és a 13-as stáció maradt ki – a doboz kinyílt, és előkerült a templom kulcsa!',
+              };
+            }
+      if (!housesOk && missingOk) {
+              return {
+                checked: true,
+                isCorrect: false,
+                message: 'A két kimaradó stáció jó, de a térképen még van elhelyezési hiba (pirossal jelölve).',
+              };
+            }
+      if (housesOk && !missingOk) {
+              return {
+                checked: true,
+                isCorrect: false,
+                message: 'A házakhoz rendelt stációk helyesek! Add meg alul a két kimaradt stáció számát is.',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Még nem stimmel minden házszám vagy a két kimaradt stáció. Nézd át az utasításokat!',
+            };
+    },
     stepNumber: '4/b',
     headerLabel: '4. feladat b)',
     shortTitle: 'Stációk a Kálvária utcán',
@@ -79,6 +274,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task5a',
+    renderScreen: Task5aScreen,
+    validateSolution: (state: GameState) => {
+      const choice = state.choices.task5a ?? '';
+      if (!choice) return { checked: true, isCorrect: false, message: 'Válaszd ki, hány eltérést látsz a mozaik képen!' };
+      if (choice === '7') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes: 7 eltérés! A doboz kódra írd a 9-es számot.',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Keress tovább a mozaikon! A kép szélén lévő paca is eltérésnek számít.',
+            };
+    },
     stepNumber: '5',
     headerLabel: '5. feladat',
     shortTitle: 'A 31-es ház mozaikja',
@@ -88,6 +300,29 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task5b',
+    renderScreen: Task5bScreen,
+    validateSolution: (state: GameState) => {
+      const digits = digitsOnly(state.inputs.task5b ?? '');
+      if (!digits) {
+              return {
+                checked: true,
+                isCorrect: false,
+                message: 'Írd be a százas helyiértéken lévő két számjegyet felülről lefelé haladva!',
+              };
+            }
+      if (digits === '09') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes (09)! Írd be a Megoldólapra a K koordináta 3–4. számjegyének!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Nem egészen. Két számjegyet várunk felülről lefelé haladva.',
+            };
+    },
     stepNumber: '5/b',
     headerLabel: '5. feladat b)',
     shortTitle: 'Kereszt a templom falán',
@@ -96,6 +331,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task6',
+    renderScreen: Task6Screen,
+    validateSolution: (state: GameState) => {
+      const val = normalizeHu(state.inputs.task6 ?? '');
+      if (!val) return { checked: true, isCorrect: false, message: 'Írd be a megfejtett hölgy nevét!' };
+      if (val === 'brunszvik julia') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes megfejtés: Brunszvik Júlia! Megvan az elveszett imakönyv!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Még nem jó a név. Ellenőrizd a 93. zsoltár sorait és betűit!',
+            };
+    },
     stepNumber: '•',
     headerLabel: 'A 93. zsoltár',
     shortTitle: 'A 93. zsoltár titkos neve',
@@ -106,6 +358,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task7',
+    renderScreen: Task7Screen,
+    validateSolution: (state: GameState) => {
+      const val = normalizeHu(state.inputs.task7 ?? '');
+      if (!val) return { checked: true, isCorrect: false, message: 'Írd be az építész nevét!' };
+      if (val === 'ybl miklos') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes: Ybl Miklós! Add össze a betűkhöz tartozó értékeket a táblázatból, és írd a Megoldólapra!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Még nem stimmel. Olvasd le az emléktábláról a bölcsőde építészének nevét!',
+            };
+    },
     stepNumber: '•',
     headerLabel: 'A bölcsőde építésze',
     shortTitle: 'A bölcsőde építésze',
@@ -114,6 +383,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task8a',
+    renderScreen: Task8aScreen,
+    validateSolution: (state: GameState) => {
+      const val = normalizeHu(state.inputs.task8a ?? '');
+      if (!val) return { checked: true, isCorrect: false, message: 'Írd be az emléktáblán szereplő nevet!' };
+      if (val === 'hock janos') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes: Hock János! Megjelenik előtted a pap szelleme az utolsó rejtvénnyel.',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Nem stimmel. Állj a plébánia és a tér jobb oldalán futó utca sarkára, és nézd meg a táblát!',
+            };
+    },
     stepNumber: '•',
     headerLabel: 'A plébánia előtt',
     shortTitle: 'Emléktábla a plébániánál',
@@ -122,6 +408,23 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'task8b',
+    renderScreen: Task8bScreen,
+    validateSolution: (state: GameState) => {
+      const val = normalizeHu(state.inputs.task8b ?? '');
+      if (!val) return { checked: true, isCorrect: false, message: 'Írd be a találós kérdés megfejtését!' };
+      if (val === 'harang' || val === 'a harang') {
+              return {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyes megfejtés: Harang! Megszerezted a harmadik hiányzó tárgyat, az ünnepi miseruhát!',
+              };
+            }
+      return {
+              checked: true,
+              isCorrect: false,
+              message: 'Gondold át újra! Mi az, aminek se keze, se lába, mégis mindenkit összehív a misére?',
+            };
+    },
     stepNumber: '•',
     headerLabel: 'Az utolsó rejtvény',
     shortTitle: 'Az utolsó rejtvény',
@@ -132,6 +435,8 @@ export const SCREENS: ScreenDefinition[] = [
   },
   {
     id: 'summary',
+    renderScreen: SummaryScreen,
+    validateSolution: () => ({ checked: false, isCorrect: false }),
     stepNumber: '★',
     headerLabel: 'Összegzés',
     shortTitle: 'Megoldólap & Titkos helyszín',
@@ -285,3 +590,11 @@ export const SOLUTION_SHEET_SOLUTION = {
 };
 
 export const SECRET_URL = 'https://zoldkalauz.hu/golgota-ter';
+
+export function isScreenUnlocked(targetIndex: number, results: Record<string, TaskValidationResult>): boolean {
+  for (let i = 0; i < targetIndex; i += 1) {
+    const previous = SCREENS[i];
+    if (previous?.hasCheckableTask && !results[previous.id]?.isCorrect) return false;
+  }
+  return true;
+}

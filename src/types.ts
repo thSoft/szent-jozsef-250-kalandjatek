@@ -1,3 +1,5 @@
+import type { ComponentType, ReactNode } from 'react';
+
 export type ScreenId =
   | 'intro'
   | 'task0'
@@ -71,4 +73,22 @@ export interface ScreenDefinition {
   hasCheckableTask: boolean;
   rewardItem?: 'key' | 'prayerbook' | 'vestment';
   hint?: string;
+  renderScreen: ComponentType<ScreenRenderProps>;
+  validateSolution: (state: GameState) => TaskValidationResult;
+}
+
+export interface ScreenRenderProps {
+  screen: ScreenDefinition;
+  state: GameState;
+  onUpdateState: (updater: (prev: GameState) => GameState) => void;
+  onCheckTask: (screen: ScreenDefinition) => void;
+  onOpenSolutionSheet: () => void;
+  onCheckSolutionSheet: () => void;
+  onZoomImage: (src: string, alt: string) => void;
+  onNext: () => void;
+  isSolved: boolean;
+  setInput: (key: string, value: string) => void;
+  setChoice: (value: string) => void;
+  renderCheckControls: () => ReactNode;
+  renderMegoldolapQuickBtn: (label?: string) => ReactNode;
 }

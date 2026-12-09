@@ -45,10 +45,10 @@ export function MapModal({ open, onClose, onZoomImage }: MapModalProps) {
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
             <button
               type="button"
-              onClick={() => onZoomImage('./images/image2.jpg', 'Fő térkép (1–9. állomások)')}
+              onClick={() => onZoomImage('./images/route-map-part-1.jpg', 'Fő térkép (1–9. állomások)')}
               className="group relative block w-full text-left"
             >
-              <img src="./images/image2.jpg" alt="Útvonaltérkép 1. rész" className="w-full h-auto" />
+              <img src="./images/route-map-part-1.jpg" alt="Útvonaltérkép 1. rész" className="w-full h-auto" />
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-3 py-1.5 text-xs font-semibold text-white">
                 <ZoomIn className="h-3.5 w-3.5" /> Nagyítás
               </span>
@@ -61,10 +61,10 @@ export function MapModal({ open, onClose, onZoomImage }: MapModalProps) {
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
             <button
               type="button"
-              onClick={() => onZoomImage('./images/image3.jpg', 'Térkép 2. rész (4–6. állomások)')}
+              onClick={() => onZoomImage('./images/route-map-part-2.jpg', 'Térkép 2. rész (4–6. állomások)')}
               className="group relative block w-full text-left"
             >
-              <img src="./images/image3.jpg" alt="Útvonaltérkép 2. rész" className="w-full h-auto" />
+              <img src="./images/route-map-part-2.jpg" alt="Útvonaltérkép 2. rész" className="w-full h-auto" />
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-3 py-1.5 text-xs font-semibold text-white">
                 <ZoomIn className="h-3.5 w-3.5" /> Nagyítás
               </span>
