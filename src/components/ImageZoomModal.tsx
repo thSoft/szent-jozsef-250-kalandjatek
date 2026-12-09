@@ -40,6 +40,7 @@ export function ImageZoomModal({src, alt, onClose}: ImageZoomModalProps) {
 				>
 					<img
 						src={src}
+						alt={alt}
 						className="mx-auto h-auto w-full rounded-lg object-contain select-none"
 					/>
 				</div>
