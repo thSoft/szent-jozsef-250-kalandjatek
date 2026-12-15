@@ -417,7 +417,7 @@ export const SCREENS: ScreenDefinition[] = [
 				return {
 					checked: true,
 					isCorrect: true,
-					message: 'Helyes: Ybl Miklós! Add össze a betűkhöz tartozó értékeket a táblázatból, és írd a Megoldólapra!',
+					message: 'Helyes: Ybl Miklós! Add össze a betűkhöz tartozó értékeket a táblázatból, és írd a Megoldólapra a K sorba az utolsó számjegyekként!',
 				};
 			}
 			return {

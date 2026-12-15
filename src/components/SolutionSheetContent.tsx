@@ -115,8 +115,7 @@ export function SolutionSheetContent({
 						• <strong>É:</strong> 1/a feladat (2 jegy) , 2/a feladat (2 jegy) + 2/b feladat (2 jegy)
 					</p>
 					<p>
-						• <strong>K:</strong> 1/b feladat (2 jegy) , 5/b feladat (2 jegy) + Bölcsőde feladat (2
-						jegy)
+						• <strong>K:</strong> 1/b feladat (2 jegy) , 5/b feladat (2 jegy) + 7. feladat (2 jegy)
 					</p>
 				</div>
 
