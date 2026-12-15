@@ -1,4 +1,4 @@
-import {CheckCircle2, ExternalLink, Lock, NotebookPen, XCircle} from 'lucide-react';
+import {CheckCircle2, ExternalLink, XCircle} from 'lucide-react';
 import {SECRET_URL, SOLUTION_SHEET_SOLUTION} from '../data/gameData';
 import type {SolutionSheetState} from '../types';
 
@@ -23,33 +23,6 @@ const COORDINATE_ROWS = [
 		decKey: 'eastDec' as const,
 		degAria: 'Keleti hosszúság fok',
 		decAria: 'Keleti hosszúság tizedesjegyek',
-	},
-];
-
-const BOX_FIELDS = [
-	{
-		key: 'box3' as const,
-		label: '3. feladat – Doboz (harangszó)',
-		placeholder: 'kód',
-		numeric: true,
-	},
-	{
-		key: 'box4b' as const,
-		label: '4/b. Doboz (stációk)',
-		placeholder: 'két szám',
-		numeric: false,
-	},
-	{
-		key: 'box5' as const,
-		label: '5. feladat – Doboz (mozaik)',
-		placeholder: 'kód',
-		numeric: true,
-	},
-	{
-		key: 'box5b' as const,
-		label: '5/b. Doboz (ezresek)',
-		placeholder: 'összeg',
-		numeric: true,
 	},
 ];
 
@@ -177,45 +150,6 @@ export function SolutionSheetContent({
 				)}
 			</div>
 
-			{/* Box codes & scratchpad */}
-			<div className="rounded-3xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm">
-				<div className="flex items-center gap-2 mb-3">
-					<Lock className="h-4 w-4 text-slate-600"/>
-					<h3 className="text-sm font-bold uppercase tracking-wide text-slate-700">
-						Dobozkódok & Jegyzetek
-					</h3>
-				</div>
-				<div className="grid grid-cols-2 gap-2.5">
-					{BOX_FIELDS.map((field) => (
-						<div key={field.key}>
-							<label className="block text-xs font-semibold text-slate-600 mb-1">
-								{field.label}
-							</label>
-							<input
-								type="text"
-								inputMode={field.numeric ? 'numeric' : undefined}
-								placeholder={field.placeholder}
-								value={state[field.key]}
-								onChange={(e) => updateField(field.key, e.target.value)}
-								className="h-11 w-full rounded-xl border border-stone-300 bg-stone-50 px-3 text-base font-semibold text-slate-900 focus:border-[#1E3A5F] focus:bg-white focus:outline-none"
-							/>
-						</div>
-					))}
-				</div>
-
-				<div className="mt-3">
-					<label className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-						<NotebookPen className="h-3.5 w-3.5"/> Szabad jegyzet
-					</label>
-					<textarea
-						rows={2}
-						placeholder="Ide írhatsz számításokat, évszámokat..."
-						value={state.notes}
-						onChange={(e) => updateField('notes', e.target.value)}
-						className="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-base text-slate-900 focus:border-[#1E3A5F] focus:bg-white focus:outline-none"
-					/>
-				</div>
-			</div>
 		</div>
 	);
 }
