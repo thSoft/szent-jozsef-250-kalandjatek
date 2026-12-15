@@ -3,7 +3,7 @@ import { ZoomableImage, HelpBox, ChoiceList } from './TaskComponents';
 import { TASK_2A_CHOICES as TASK_1A_CHOICES } from '../../data/gameData';
 
 export function Task1aScreen(props: ScreenRenderProps) {
-  const { screen, state, onZoomImage, isSolved, setChoice, renderCheckControls, renderMegoldolapQuickBtn } = props;
+  const { screen, state, onZoomImage, isSolved, setChoice, renderCheckControls, renderSolutionSheetQuickButton } = props;
   return <div className="space-y-4">
           <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
             <h1 className="font-serif text-2xl font-bold text-rose-700">1. feladat a)</h1>
@@ -67,7 +67,7 @@ export function Task1aScreen(props: ScreenRenderProps) {
               onSelect={setChoice}
             />
             {renderCheckControls()}
-            {isSolved && renderMegoldolapQuickBtn('Írd be a 47-et a Megoldólapra')}
+            {isSolved && renderSolutionSheetQuickButton('Írd be a 47-et a Megoldólapra')}
           </div>
         </div>;
 }

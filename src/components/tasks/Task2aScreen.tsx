@@ -1,7 +1,7 @@
 import type { ScreenRenderProps } from '../../types';
 
 export function Task2aScreen(props: ScreenRenderProps) {
-  const { state, setInput, renderCheckControls, renderMegoldolapQuickBtn } = props;
+  const { state, setInput, renderCheckControls, renderSolutionSheetQuickButton } = props;
   return <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm space-y-4">
           <h1 className="font-serif text-2xl font-bold text-rose-700">2. feladat a)</h1>
           <p className="text-sm leading-relaxed text-slate-600">
@@ -30,6 +30,6 @@ export function Task2aScreen(props: ScreenRenderProps) {
           </p>
 
           {renderCheckControls()}
-          {renderMegoldolapQuickBtn()}
+          {renderSolutionSheetQuickButton()}
         </div>;
 }

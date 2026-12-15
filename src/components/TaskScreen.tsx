@@ -1,7 +1,7 @@
 import { CheckCircle2, Compass, MapPin, XCircle } from 'lucide-react';
 import type { GameState, ScreenDefinition, ScreenRenderProps } from '../types';
 
-interface TaskScreenProps extends Omit<ScreenRenderProps, 'screen' | 'isSolved' | 'setInput' | 'setChoice' | 'renderCheckControls' | 'renderMegoldolapQuickBtn'> {
+interface TaskScreenProps extends Omit<ScreenRenderProps, 'screen' | 'isSolved' | 'setInput' | 'setChoice' | 'renderCheckControls' | 'renderSolutionSheetQuickButton'> {
   screen: ScreenDefinition;
 }
 
@@ -29,7 +29,7 @@ export function TaskScreen(props: TaskScreenProps) {
     </div>
   );
   const renderMegoldolapQuickBtn = (label = "Megoldólap megnyitása") => <button type="button" onClick={onOpenSolutionSheet} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-900 active:bg-amber-100"><Compass className="h-4 w-4 text-amber-700" />{label}</button>;
-  const renderProps: ScreenRenderProps = { ...props, isSolved, setInput, setChoice, renderCheckControls, renderMegoldolapQuickBtn };
+  const renderProps: ScreenRenderProps = { ...props, isSolved, setInput, setChoice, renderCheckControls, renderSolutionSheetQuickButton: renderMegoldolapQuickBtn };
   const RenderScreen = screen.renderScreen;
   return <div className="space-y-4">
     <div className="flex items-center justify-between gap-2">

@@ -2,7 +2,7 @@ import type { ScreenRenderProps } from '../../types';
 import { ZoomableImage } from './TaskComponents';
 
 export function Task2bScreen(props: ScreenRenderProps) {
-  const { state, onZoomImage, setInput, renderCheckControls, renderMegoldolapQuickBtn } = props;
+  const { state, onZoomImage, setInput, renderCheckControls, renderSolutionSheetQuickButton } = props;
   return <div className="space-y-4">
           <div className="mx-auto max-w-[240px]">
             <ZoomableImage
@@ -40,7 +40,7 @@ export function Task2bScreen(props: ScreenRenderProps) {
             </div>
 
             {renderCheckControls()}
-            {renderMegoldolapQuickBtn()}
+            {renderSolutionSheetQuickButton()}
           </div>
         </div>;
 }

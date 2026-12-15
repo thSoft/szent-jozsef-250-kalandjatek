@@ -2,7 +2,7 @@ import type { ScreenRenderProps } from '../../types';
 import { LETTER_VALUE_ROWS } from '../../data/gameData';
 
 export function Task7Screen(props: ScreenRenderProps) {
-  const { state, setInput, renderCheckControls, renderMegoldolapQuickBtn } = props;
+  const { state, setInput, renderCheckControls, renderSolutionSheetQuickButton } = props;
   return <div className="space-y-4">
           <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
             <h1 className="font-serif text-2xl font-bold text-rose-700">
@@ -35,7 +35,7 @@ export function Task7Screen(props: ScreenRenderProps) {
             </div>
 
             {renderCheckControls()}
-            {renderMegoldolapQuickBtn()}
+            {renderSolutionSheetQuickButton()}
           </div>
 
           {/* Letter Value Table */}
