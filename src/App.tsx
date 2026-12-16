@@ -51,9 +51,36 @@ export function App() {
   };
 
   const handleCheckSolutionSheet = () => {
+    setState((prev) => {
+      const solutionSheet = validateSolutionSheet(prev.solutionSheet);
+      const summaryIndex = SCREENS.findIndex((screen) => screen.id === 'summary');
+      const summaryUnlocked = isScreenUnlocked(summaryIndex, prev.results);
+
+      return {
+        ...prev,
+        solutionSheet,
+        results: {
+          ...prev.results,
+          summary: solutionSheet.isValid && summaryUnlocked
+            ? {
+                checked: true,
+                isCorrect: true,
+                message: 'Helyesek a koordináták! Megnyílt az okleveled.',
+              }
+            : {checked: false, isCorrect: false},
+        },
+      };
+    });
+  };
+
+  const handleSolutionSheetChange = (next: GameState['solutionSheet']) => {
     setState((prev) => ({
       ...prev,
-      solutionSheet: validateSolutionSheet(prev.solutionSheet),
+      solutionSheet: next,
+      results: {
+        ...prev.results,
+        summary: {checked: false, isCorrect: false},
+      },
     }));
   };
 
@@ -95,7 +122,7 @@ export function App() {
 		<SolutionSheetDrawer
 			open={solutionSheetOpen}
 			state={state.solutionSheet}
-			onChange={(next) => setState((prev) => ({...prev, solutionSheet: next}))}
+			onChange={handleSolutionSheetChange}
 			onCheck={handleCheckSolutionSheet}
 			onClose={() => setSolutionSheetOpen(false)}
 		/>

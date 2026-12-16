@@ -53,6 +53,10 @@ export function SummaryScreen(props: ScreenRenderProps) {
               onUpdateState((prev) => ({
                 ...prev,
                 solutionSheet: next,
+                results: {
+                  ...prev.results,
+                  summary: {checked: false, isCorrect: false},
+                },
               }))
             }
             onCheck={onCheckSolutionSheet}

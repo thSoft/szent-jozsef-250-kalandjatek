@@ -16,7 +16,8 @@ export type ScreenId =
 	| 'task7'
 	| 'task8a'
 	| 'task8b'
-	| 'summary';
+	| 'summary'
+	| 'certificate';
 
 export interface SolutionSheetState {
 	northDeg: string;

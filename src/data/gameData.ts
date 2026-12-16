@@ -15,6 +15,7 @@ import {Task6Screen} from '../components/tasks/Task6Screen';
 import {Task7Screen} from '../components/tasks/Task7Screen';
 import {Task8aScreen} from '../components/tasks/Task8aScreen';
 import {Task8bScreen} from '../components/tasks/Task8bScreen';
+import {CertificateScreen} from '../components/tasks/CertificateScreen';
 
 function normalizeHu(value: string): string {
 	return value
@@ -492,6 +493,16 @@ export const SCREENS: ScreenDefinition[] = [
 		headerLabel: 'Összegzés',
 		shortTitle: 'Megoldólap & Titkos helyszín',
 		locationLabel: 'Célállomás',
+		hasCheckableTask: true,
+	},
+	{
+		id: 'certificate',
+		renderScreen: CertificateScreen,
+		validateSolution: () => ({checked: false, isCorrect: false}),
+		stepNumber: '🏆',
+		headerLabel: 'Oklevél',
+		shortTitle: 'Gratulálunk!',
+		locationLabel: 'A küldetés vége',
 		hasCheckableTask: false,
 	},
 ];
@@ -644,7 +655,10 @@ export const SOLUTION_SHEET_SOLUTION = {
 
 export const SECRET_URL = 'https://zoldkalauz.hu/golgota-ter';
 
-export function isScreenUnlocked(targetIndex: number, results: Record<string, TaskValidationResult>): boolean {
+export function isScreenUnlocked(
+	targetIndex: number,
+	results: Record<string, TaskValidationResult>,
+): boolean {
 	for (let i = 0; i < targetIndex; i += 1) {
 		const previous = SCREENS[i];
 		if (previous?.hasCheckableTask && !results[previous.id]?.isCorrect) return false;
