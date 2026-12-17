@@ -41,7 +41,7 @@ export function CertificateScreen({state, onUpdateState}: ScreenRenderProps) {
 			context.fillStyle = '#172d48';
 			context.textAlign = 'center';
 			context.textBaseline = 'alphabetic';
-			context.font = `italic ${Math.min(23, canvas.width * 0.02)}px Georgia, "Times New Roman", serif`;
+			context.font = `italic ${Math.min(26, canvas.width * 0.06)}px Georgia, "Times New Roman", serif`;
 			context.fillText(CERTIFICATE_DATE, canvas.width * 0.292, canvas.height * 0.747, canvas.width * 0.19);
 			setDownloadError('');
 			setCanvasReady(true);

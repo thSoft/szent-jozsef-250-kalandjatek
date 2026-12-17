@@ -510,20 +510,23 @@ export const SCREENS: ScreenDefinition[] = [
 export const TASK_2A_CHOICES: ChoiceOption[] = [
 	{
 		id: '1',
-		label: 'Ha az 1. számot választottad: írj egy 57-est a megfejtéslapra az É betű után!',
 		hintValue: '57',
+		suffix: 'z'
 	},
 	{
 		id: '2',
-		label: 'Ha a 2. számot választottad, írj egy 47-est a megfejtéslapra!',
 		hintValue: '47',
+		suffix: ''
 	},
 	{
 		id: '3',
-		label: 'Ha a 3. számot választottad, írj egy 27-est a megfejtéslapra!',
 		hintValue: '27',
+		suffix: ''
 	},
-];
+].map((choice) => ({
+	...choice,
+	label: `Ha a${choice.suffix} ${choice.id}. számot választottad, írj egy ${choice.hintValue}-est a megoldólapra az É betű után!`,
+}));
 
 export const TASK_2B_CHOICES: ChoiceOption[] = [
 	{
@@ -533,12 +536,12 @@ export const TASK_2B_CHOICES: ChoiceOption[] = [
 	},
 	{
 		id: '9',
-		label: 'Ha 9 db gátat helyeztél el, 19-es számot írj a K betű után!!',
+		label: 'Ha 9 db gátat helyeztél el, 19-es számot írj a K betű után!',
 		hintValue: '19',
 	},
 	{
 		id: '4',
-		label: 'Ha pedig csak 4-et, akkor írj 21-et a K betű után!!',
+		label: 'Ha pedig csak 4-et, akkor írj 21-et a K betű után!',
 		hintValue: '21',
 	},
 ];
