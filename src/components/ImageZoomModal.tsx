@@ -16,7 +16,7 @@ export function ImageZoomModal({src, alt, onClose}: ImageZoomModalProps) {
 			aria-modal="true"
 			aria-label={alt ?? 'Teljes méretű kép'}
 		>
-			<div className="safe-pt flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+			<div className="safe-pt flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
 				{alt && <span className="truncate text-sm font-medium text-slate-200">{alt}</span>}
 				<div className="flex items-center gap-1.5">
 					<button
@@ -30,9 +30,9 @@ export function ImageZoomModal({src, alt, onClose}: ImageZoomModalProps) {
 				</div>
 			</div>
 
-			<div className="flex-1 overflow-auto p-3 flex items-center justify-center">
+			<div className="flex min-h-0 flex-1 items-start justify-center overflow-auto p-3">
 				<div
-					className="origin-center transition-transform duration-150"
+					className="my-auto origin-center transition-transform duration-150"
 					style={{
 						width: `100%`,
 						maxWidth: '100%',
